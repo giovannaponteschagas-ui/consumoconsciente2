@@ -1,0 +1,293 @@
+/* --- CONFIGURAÇÕES GERAIS E PALETA DE CORES ANOS 70 --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --marrom-escuro: #472c1b;
+  --laranja-queimado: #d76a23;
+  --amarelo-mostarda: #f1b82d;
+  --bege-claro: #f4eae1;
+  --bege-escuro: #e6ceb8;
+  --verde-oliva: #606c38;
+}
+
+body {
+  background-color: var(--bege-claro);
+  color: var(--marrom-escuro);
+  font-family: 'Courier New', Courier, monospace; /* Fonte retro padrão do CodePen caso não use fontes externas */
+  font-weight: bold;
+  overflow-x: hidden;
+}
+
+/* --- BANNER PRINCIPAL PSICODÉLICO --- */
+.retro-banner {
+  position: relative;
+  background-color: var(--marrom-escuro);
+  padding: 60px 20px;
+  text-align: center;
+  border-bottom: 12px solid var(--laranja-queimado);
+  overflow: hidden;
+}
+
+/* Fundo ondulado simulando estampas psicodélicas dos anos 70 */
+.psychedelic-bg {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  opacity: 0.15;
+  background: radial-gradient(circle, var(--amarelo-mostarda) 20%, transparent 20%),
+              radial-gradient(circle, var(--laranja-queimado) 40%, transparent 40%),
+              linear-gradient(45deg, var(--verde-oliva) 25%, transparent 25%);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+
+.banner-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.badge-retro {
+  display: inline-block;
+  background-color: var(--amarelo-mostarda);
+  color: var(--marrom-escuro);
+  padding: 6px 15px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+
+.retro-banner h1 {
+  font-size: 3.5rem;
+  color: var(--bege-claro);
+  text-transform: uppercase;
+  letter-spacing: -1px;
+  text-shadow: 4px 4px 0px var(--laranja-queimado);
+  margin-bottom: 15px;
+}
+
+.retro-banner p {
+  color: var(--bege-escuro);
+  font-size: 1.2rem;
+  margin-bottom: 30px;
+}
+
+/* Navegação Retro */
+.retro-nav {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.btn-nav {
+  background-color: var(--bege-escuro);
+  color: var(--marrom-escuro);
+  border: 3px solid var(--marrom-escuro);
+  padding: 12px 24px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 4px 4px 0px var(--marrom-escuro);
+  transition: all 0.2s ease;
+}
+
+.btn-nav:hover, .btn-nav.active {
+  background-color: var(--amarelo-mostarda);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px var(--marrom-escuro);
+}
+
+.btn-nav:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px var(--marrom-escuro);
+}
+
+/* --- ESTRUTURA DE SEÇÕES COMPLEXAS --- */
+.retro-container {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.retro-section {
+  display: none; /* Controlado via JS */
+  animation: fadeInRetro 0.5s ease-in-out forwards;
+}
+
+.retro-section.active {
+  display: block;
+}
+
+.grid-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.grid-layout.reverse {
+  direction: rtl;
+}
+.grid-layout.reverse .card-texto {
+  direction: ltr;
+}
+
+.card-texto h2 {
+  font-size: 2.2rem;
+  color: var(--laranja-queimado);
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+
+.card-texto p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+/* Elementos Visuais dos Anos 70 */
+.card-ilustrativo {
+  height: 350px;
+  border: 6px solid var(--marrom-escuro);
+  box-shadow: 12px 12px 0px var(--marrom-escuro);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.badge-flower {
+  background-color: var(--amarelo-mostarda);
+  position: relative;
+  overflow: hidden;
+}
+
+.flower-center {
+  font-size: 12rem;
+  color: var(--laranja-queimado);
+  animation: girarFlor 20s linear infinite;
+}
+
+.pattern-70s {
+  background: repeating-linear-gradient(
+    45deg,
+    var(--laranja-queimado),
+    var(--laranja-queimado) 20px,
+    var(--amarelo-mostarda) 20px,
+    var(--amarelo-mostarda) 40px,
+    var(--verde-oliva) 40px,
+    var(--verde-oliva) 60px
+  );
+}
+
+.vinyl-disc {
+  font-size: 8rem;
+  background: var(--marrom-escuro);
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 8px dashed var(--bege-claro);
+  box-shadow: 0 0 0 12px var(--marrom-escuro);
+}
+
+.retro-quote {
+  background-color: var(--bege-escuro);
+  border-left: 8px solid var(--verde-oliva);
+  padding: 15px;
+  font-style: italic;
+  font-size: 1.2rem;
+  margin: 20px 0;
+}
+
+/* --- CARDS DE MALEFÍCIOS (GRID) --- */
+.section-title {
+  text-align: center;
+  font-size: 2.5rem;
+  color: var(--marrom-escuro);
+  margin-bottom: 40px;
+  text-transform: uppercase;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+.retro-card {
+  background-color: var(--bege-escuro);
+  border: 5px solid var(--marrom-escuro);
+  padding: 30px 20px;
+  text-align: center;
+  box-shadow: 8px 8px 0px var(--marrom-escuro);
+  transition: transform 0.2s;
+}
+
+.retro-card:hover {
+  transform: translateY(-5px);
+}
+
+.card-icon {
+  font-size: 3.5rem;
+  margin-bottom: 15px;
+}
+
+.retro-card h3 {
+  font-size: 1.4rem;
+  color: var(--laranja-queimado);
+  margin-bottom: 10px;
+}
+
+.retro-card p {
+  line-height: 1.5;
+  font-size: 1rem;
+}
+
+/* --- FOOTER --- */
+.retro-footer {
+  background-color: var(--marrom-escuro);
+  color: var(--bege-claro);
+  text-align: center;
+  padding: 30px;
+  margin-top: 60px;
+  border-top: 6px solid var(--amarelo-mostarda);
+}
+
+/* --- ANIMAÇÕES KEYFRAMES --- */
+@keyframes fadeInRetro {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes girarFlor {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* --- RESPONSIVIDADE (MOBILE FIX) --- */
+@media (max-width: 850px) {
+  .grid-layout, .grid-layout.reverse {
+    grid-template-columns: 1fr;
+    direction: ltr;
+  }
+  .grid-layout.reverse .card-texto {
+    direction: ltr;
+  }
+  .retro-banner h1 {
+    font-size: 2.5rem;
+  }
+  .card-ilustrativo {
+    height: 250px;
+  }
+  .flower-center {
+    font-size: 8rem;
+  }
+}
